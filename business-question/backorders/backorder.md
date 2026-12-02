@@ -72,3 +72,15 @@ print(customer_performance)
 print("Backorder Rate:", backorder_rate, "%")
 ```
 
+## Interpretation
+
+Expected output:
+| Customer | Total Orders | Total Backordered |
+| --- | --- | --- |
+| A | 3 | 150 |
+| B | 2 | 50 |
+| C | 2 | 30 |
+
+Overall backorder rate: 57.14%
+
+4 out of 7 orders were not completely fulfilled.
