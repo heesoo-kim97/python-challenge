@@ -12,3 +12,28 @@ You receive a dataset containing:
 - Quantity_Ordered
 - Quantity_Shipped
 
+## Business Question
+
+Using Python and Pandas:
+-  Calculate the quantity of each order that remains unfulfilled,
+-  Identify orders with backordered quantities
+-  Calculate the backorder rate (percentage of orders with incomplete fulfilment)
+-  Grop the data by customer
+-  Identify which customer has the highest total backordered quantity
+
+Sample Data
+
+```python
+import pandas as pd
+
+data = {
+    "Order_ID": [101, 102, 103, 104, 105, 106, 107],
+    "Customer": ["A", "B", "A", "C", "B", "C", "A"],
+    "Product": ["Energy", "Water", "Juice", "Energy",
+                "Water", "Juice", "Energy"],
+    "Quantity_Ordered": [100, 200, 150, 120, 100, 80, 200],
+    "Quantity_Shipped": [100, 150, 100, 120, 100, 50, 150]
+}
+
+df = pd.DataFrame(data)
+```
