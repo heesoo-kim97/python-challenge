@@ -21,7 +21,7 @@ Using Python and Pandas:
 -  Grop the data by customer
 -  Identify which customer has the highest total backordered quantity
 
-Sample Data
+## Sample Data
 
 ```python
 import pandas as pd
@@ -37,3 +37,38 @@ data = {
 
 df = pd.DataFrame(data)
 ```
+
+## Solution
+
+```python
+# Calculate backordered quantity
+df["Backordered_Qty"] = (
+    df["Quantity_Ordered"] - df["Quantity_Shipped"]
+)
+
+# Identify incomplete orders
+df["Is_Backordered"] = df["Backordered_Qty"] > 0
+
+# Calculate overall backorder rate
+backorder_rate = (
+    df["Is_Backordered"].sum() / len(df) * 100
+)
+
+# Group by customer
+customer_performance = df.groupby("Customer").agg(
+    Total_Orders=("Order_ID", "count"),
+    Total_Ordered=("Quantity_Ordered", "sum"),
+    Total_Shipped=("Quantity_Shipped", "sum"),
+    Total_Backordered=("Backordered_Qty", "sum")
+)
+
+# Sort customers by backordered quantity
+customer_performance = customer_performance.sort_values(
+    "Total_Backordered",
+    ascending=False
+)
+
+print(customer_performance)
+print("Backorder Rate:", backorder_rate, "%")
+```
+
